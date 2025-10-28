@@ -26,7 +26,7 @@ import (
 
 // A RedisConf is a redis config.
 type RedisConf struct {
-	Host     string `json:",env=REDIS_HOST"`
+	Addrs    string `json:",env=REDIS_ADDRS"`
 	Db       int    `json:",default=0,env=REDIS_DB"`
 	Username string `json:",optional,env=REDIS_USERNAME"`
 	Pass     string `json:",optional,env=REDIS_PASSWORD"`
@@ -35,7 +35,7 @@ type RedisConf struct {
 }
 
 func (r RedisConf) Validate() error {
-	if len(r.Host) == 0 {
+	if len(r.Addrs) == 0 {
 		return errors.New("host cannot be empty")
 	}
 	return nil
@@ -48,7 +48,7 @@ func (r RedisConf) NewUniversalRedis() (redis.UniversalClient, error) {
 	}
 
 	opt := &redis.UniversalOptions{
-		Addrs:    strings.Split(r.Host, ","),
+		Addrs:    strings.Split(r.Addrs, ","),
 		DB:       r.Db,
 		Password: r.Pass,
 		Username: r.Username,
